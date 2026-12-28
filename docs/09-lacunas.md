@@ -15,7 +15,7 @@ O que ainda não está decidido ou provado. Lacuna aberta bloqueia o card indica
 | Assunto | Decisão |
 |---|---|
 | Formato dos arquivos | Layout próprio, em [Contratos](05-contratos.md) |
-| Dia útil | Calendário bancário nacional, versionado |
+| Dia útil | Calendário bancário nacional, versionado. Quarta-feira de Cinzas e último dia útil do ano contam, pela [Resolução CMN 4.880/2020](03-regras-da-conciliacao.md#dias-úteis) |
 | Taxa no estorno | O provedor não devolve |
 | `uuidv7()` | Nativo no PostgreSQL 18, testado localmente |
 | Moto | Avisa a SQS a partir do S3, inclusive com a mensagem de teste. Confirmado na versão 5.2.7 por `tests/integration`. A resposta parcial de lote é feita pelo processo local |
