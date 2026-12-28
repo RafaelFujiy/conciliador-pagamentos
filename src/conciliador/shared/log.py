@@ -5,7 +5,7 @@ import logging
 import traceback
 from datetime import UTC, datetime
 
-CONTEXT_FIELDS = ("correlation_id", "object_key", "queue", "bucket")
+CONTEXT_FIELDS = ("correlation_id", "object_key", "status", "error_code", "queue", "bucket")
 
 
 class JsonFormatter(logging.Formatter):

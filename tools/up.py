@@ -1,4 +1,4 @@
-"""Sobe o ambiente local: contêineres, bucket, filas e o processo que lê a fila."""
+"""Sobe o ambiente local: contêineres, tabelas, bucket, filas e o processo que lê a fila."""
 
 import shutil
 import subprocess
@@ -6,7 +6,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PROCESS = ["uv", "run", "--env-file", ".env", "python", "-m", "conciliador.entrypoints.local"]
+RUN = ["uv", "run", "--env-file", ".env"]
+MIGRATE = [*RUN, "alembic", "upgrade", "head"]
+PROCESS = [*RUN, "python", "-m", "conciliador.entrypoints.local"]
 
 
 def main() -> int:
@@ -17,6 +19,10 @@ def main() -> int:
     if containers.returncode != 0:
         print("Os contêineres não subiram. O Docker está ativo?", file=sys.stderr)
         return containers.returncode
+    migration = subprocess.run(MIGRATE, cwd=ROOT, check=False)
+    if migration.returncode != 0:
+        print("A migração falhou. O motivo está acima.", file=sys.stderr)
+        return migration.returncode
     ready = "PostgreSQL e Moto prontos. Ctrl+C para o processo; `docker compose down` para o resto."
     print(ready, flush=True)
     try:

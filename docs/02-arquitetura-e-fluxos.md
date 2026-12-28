@@ -49,9 +49,9 @@ Reenviar mensagens da fila de mortas é feito pela AWS CLI, fora da VPC. As fun�
 O nome diz o tipo, a data e a versão: `inbox/payouts/2027-01-15/v1.csv`.
 
 1. O S3 avisa a fila. `processar` decodifica a chave do objeto e ignora a mensagem de teste do S3.
-2. Obtém uma trava por tipo e data.
-3. Valida **todas** as linhas. Uma linha inválida rejeita o arquivo inteiro, com o número da linha e o motivo.
-4. Grava tudo em uma transação.
+2. Lê o arquivo e valida **todas** as linhas. Uma linha inválida rejeita o arquivo inteiro, com o número da linha e o motivo.
+3. Abre a transação e obtém uma trava por tipo e data, que dura até o fim dela. Só então olha a versão vigente. Ler e validar antes deixa a trava curta e o S3 fora da transação.
+4. Grava tudo na mesma transação.
 
 | Versão recebida | O que acontece |
 |---|---|
