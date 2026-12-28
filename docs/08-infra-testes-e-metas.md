@@ -14,7 +14,7 @@ Não há homologação nem produção permanente, porque o projeto não tem usu�
 - `base`: estado, OIDC e alerta de gasto. Permanece.
 - `demo`: todo o resto. Pode ser destruída.
 
-Deploy: testes → pacote identificado pelo commit → migração por `operar` → atualização das outras funções → teste de fumaça. Se a migração falhar, para. Voltar atrás é publicar o pacote anterior, por isso toda migração funciona com a versão anterior do código.
+Deploy, a partir da `main`: testes → pacote identificado pelo commit → migração por `operar` → atualização das outras funções → teste de fumaça. Se a migração falhar, para. Voltar atrás é publicar o pacote anterior, por isso toda migração funciona com a versão anterior do código.
 
 Sem dados reais, o banco é recriado por migração e carga sintética. Uso real exigiria backup com restauração testada.
 
