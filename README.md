@@ -1,10 +1,8 @@
-# Razonete
+# Conciliador de Pagamentos
 
-**Conciliador de pagamentos com livro-razão.** Compara o que a loja vendeu, o que o provedor de pagamento repassou e o que caiu no banco. Quando o dinheiro não bate, mostra **qual venda, qual diferença e por quê**.
+Compara o que a loja vendeu, o que o provedor de pagamento repassou e o que caiu no banco. Quando o dinheiro não bate, mostra **qual venda, qual diferença e por quê**.
 
 > **Status: em desenho.** Ainda não há código. Este repositório contém o desenho, as decisões e o backlog. As metas de desempenho são objetivos, não resultados.
-
-O nome vem do *razonete*, o quadro em forma de T que a contabilidade usa para mostrar débitos e créditos de uma conta.
 
 ## O problema
 
@@ -16,7 +14,7 @@ Uma loja faz três vendas, com taxa de contrato de 5%:
 | 2 | 80,00 | 4,00 | **8,00** |
 | 3 | 120,00 | 6,00 | 6,00 |
 
-O provedor informa um repasse de 233,50, e o banco recebe 233,50. Olhando só para o banco, está tudo certo. O Razonete aponta que a venda 2 pagou 4,00 de taxa a mais.
+O provedor informa um repasse de 233,50, e o banco recebe 233,50. Olhando só para o banco, está tudo certo. O conciliador aponta que a venda 2 pagou 4,00 de taxa a mais.
 
 ## Como vai funcionar
 

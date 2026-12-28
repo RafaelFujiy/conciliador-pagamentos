@@ -1,6 +1,6 @@
 # Regras para agentes
 
-Razonete: conciliador de pagamentos em Python, PostgreSQL e AWS. O desenho está em `docs/`; leia a página do assunto antes de mudar código.
+Conciliador de Pagamentos em Python, PostgreSQL e AWS. O desenho está em `docs/`; leia a página do assunto antes de mudar código.
 
 ## Obrigatório
 - Dinheiro em `Decimal` e `numeric(14,2)`. Nunca `float`. Mais de duas casas decimais é entrada inválida, não arredondamento.
