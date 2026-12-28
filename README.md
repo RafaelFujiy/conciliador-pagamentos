@@ -2,7 +2,7 @@
 
 Compara o que a loja vendeu, o que o provedor de pagamento repassou e o que caiu no banco. Quando o dinheiro não bate, mostra **qual venda, qual diferença e por quê**.
 
-> **Status: na fundação.** O projeto e as conferências existem, mas nenhuma regra de negócio foi escrita. As metas de desempenho são objetivos, não resultados.
+> **Status: em construção.** O arquivo de pedidos já é importado. O livro-razão, os outros arquivos e a conciliação ainda não existem. As metas de desempenho são objetivos, não resultados.
 
 ## O problema
 
@@ -51,16 +51,30 @@ O último comando confere formato, estilo, tipos, fronteiras, testes e segredos.
 
 ### Ambiente local
 
-Com o Docker ativo, um comando sobe o PostgreSQL, o Moto (dublê do S3 e da SQS), o bucket, as filas e o processo que lê a fila:
+Com o Docker ativo, um comando sobe o PostgreSQL, as tabelas, o Moto (dublê do S3 e da SQS), o bucket, as filas e o processo que lê a fila:
 
 ```sh
 uv run python tools/up.py
 ```
 
-Na primeira vez, ele cria o `.env` a partir do `.env.example`. Em outro terminal, envie um arquivo; a chave aparece no log do processo (no PowerShell, use `curl.exe`):
+Na primeira vez, ele cria o `.env` a partir do `.env.example`. Em outro terminal, crie um `pedidos.csv`:
+
+```csv
+order_ref,order_date,amount
+order_001,2027-01-15,50.00
+order_002,2027-01-15,80.00
+```
+
+Envie-o e veja a situação no log do processo (no PowerShell, use `curl.exe`). A assinatura usa as credenciais fictícias do `.env`: sem ela, o Moto recusa reenviar um arquivo com o mesmo nome.
 
 ```sh
-curl -T README.md http://127.0.0.1:5005/conciliador-inbox/inbox/orders/2027-01-15/v1.csv
+curl --aws-sigv4 aws:amz:us-east-1:s3 --user ficticio:ficticio -T pedidos.csv http://127.0.0.1:5005/conciliador-inbox/inbox/orders/2027-01-15/v1.csv
+```
+
+O que foi gravado, ou o motivo da rejeição, está no banco:
+
+```sh
+docker compose exec postgres psql -U conciliador -c "select object_key, status, rejection_reason from import_files"
 ```
 
 `Ctrl+C` para o processo. `docker compose down --volumes` apaga os contêineres e os dados.
