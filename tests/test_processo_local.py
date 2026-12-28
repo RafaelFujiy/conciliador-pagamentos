@@ -17,6 +17,7 @@ VARIABLES = {
     "AWS_SECRET_ACCESS_KEY": "ficticio",  # pragma: allowlist secret
     "INBOX_BUCKET": "inbox",
     "FILES_QUEUE": "files",
+    "DATABASE_URL": "postgresql://127.0.0.1:1/inexistente",
 }
 
 

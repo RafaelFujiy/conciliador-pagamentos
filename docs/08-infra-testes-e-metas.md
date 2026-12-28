@@ -5,10 +5,10 @@
 | Ambiente | Como roda |
 |---|---|
 | Local | Docker Compose com PostgreSQL 18 e Moto (S3 e SQS). Um processo lê a fila e chama a mesma função usada na AWS, incluindo a resposta parcial de lote, que o Moto não reproduz |
-| CI | O mesmo compose, aberto e destruído pelos próprios testes |
+| CI | O mesmo compose, aberto e destruído pelos próprios testes. As migrações rodam uma vez, e cada teste recebe uma cópia do banco |
 | Demonstração | AWS, criada e destruída por comando |
 
-`uv run python tools/up.py` sobe o ambiente local. O código é o mesmo da AWS, e só a configuração muda. Três diferenças ficam no processo local:
+`uv run python tools/up.py` sobe o ambiente local e aplica as migrações. O código é o mesmo da AWS, e só a configuração muda. Três diferenças ficam no processo local:
 - O bucket e as filas são criados por ele. Na AWS, pelo Terraform.
 - A mensagem que falha volta em 30 s, e não em 360 s, para a fila de mortas ser vista em minutos.
 - O Moto guarda tudo em memória: parar o contêiner esvazia o S3 e as filas.
