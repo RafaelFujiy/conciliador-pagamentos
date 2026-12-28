@@ -13,7 +13,7 @@ Tamanho: P, M ou G. Todos os cards estão **a fazer**, exceto quando indicado.
 
 | Card | Pronto quando | Tam. | Depende |
 |---|---|---|---|
-| 1.1 Projeto, ferramentas e fronteiras | Import proibido quebra o build | P | 0.2 |
+| 1.1 Projeto, ferramentas e fronteiras | Import proibido quebra o build | P | 0.1 |
 | 1.2 CI | Lint, tipos, testes e varredura de segredos rodam em todo PR, e `main` é protegida | P | 1.1 |
 | 1.3 Ambiente local | Um comando sobe tudo em uma máquina limpa; arquivo no S3 local chega à função | M | 1.1 |
 
@@ -21,7 +21,7 @@ Tamanho: P, M ou G. Todos os cards estão **a fazer**, exceto quando indicado.
 
 | Card | Pronto quando | Tam. | Depende |
 |---|---|---|---|
-| 2.1 Tabelas, gatilhos e permissões | Os casos do experimento 0001 viram testes automáticos | M | 1.3 |
+| 2.1 Tabelas, gatilhos e permissões | Os casos do experimento 0001 viram testes automáticos | M | 0.2, 1.3 |
 | 2.2 Lançar e inverter | Repetir a mesma origem não duplica; o inverso zera o efeito | M | 2.1 |
 | 2.3 Testes de propriedade | Ordem e repetição não mudam o saldo | M | 2.2 |
 
