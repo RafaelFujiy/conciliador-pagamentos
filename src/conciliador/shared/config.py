@@ -19,6 +19,7 @@ class LocalSettings:
     secret_access_key: str = field(repr=False)
     inbox_bucket: str
     files_queue: str
+    database_url: str = field(repr=False)
 
 
 def load_local_settings() -> LocalSettings:
@@ -29,6 +30,7 @@ def load_local_settings() -> LocalSettings:
         "AWS_SECRET_ACCESS_KEY",
         "INBOX_BUCKET",
         "FILES_QUEUE",
+        "DATABASE_URL",
     )
     return LocalSettings(
         endpoint_url=env["AWS_ENDPOINT_URL"],
@@ -37,7 +39,13 @@ def load_local_settings() -> LocalSettings:
         secret_access_key=env["AWS_SECRET_ACCESS_KEY"],
         inbox_bucket=env["INBOX_BUCKET"],
         files_queue=env["FILES_QUEUE"],
+        database_url=env["DATABASE_URL"],
     )
+
+
+def load_database_url() -> str:
+    """Só o banco: é o que a migração precisa."""
+    return _require("DATABASE_URL")["DATABASE_URL"]
 
 
 def _require(*names: str) -> dict[str, str]:

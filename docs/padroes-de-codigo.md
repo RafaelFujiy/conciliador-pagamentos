@@ -18,6 +18,7 @@ src/conciliador/
     <caso_de_uso>.py  um arquivo por ação
     rules.py          regras puras, quando existirem
     repository.py     todo o SQL do módulo
+    errors.py         erros de regra, quando mais de um arquivo os usa
   contracts/          entrada e saída, em Pydantic
   shared/             banco, armazenamento, fila, relógio, configuração, log
   entrypoints/        funções da AWS e CLI
@@ -69,6 +70,7 @@ Módulos permitidos: `ingestion` usa `records` e `ledger`; `reconciliation` usa 
 - Nenhuma chamada externa dentro da transação. A leitura do arquivo no S3 vem antes.
 - Repetição se resolve com restrição única e `ON CONFLICT`, e não com "consultar antes de inserir".
 - Chave estrangeira usada em junção ou em gatilho tem índice.
+- A conexão vem de `shared/database.py`, em `autocommit`: só existe transação dentro de `connection.transaction()`.
 - Migração é SQL legível, funciona com a versão anterior do código e nunca é editada depois do merge.
 
 ## Erros

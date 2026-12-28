@@ -2,16 +2,16 @@
 
 import logging
 import sys
-from collections.abc import Callable
 
 import boto3
 
 from conciliador.contracts.sqs_batch import BatchResponse, SqsBatch
-from conciliador.entrypoints.process import handler
+from conciliador.entrypoints.process import Handler, create_handler
 from conciliador.shared.config import MissingConfigError, load_local_settings
 from conciliador.shared.local_aws import create_files_queue
 from conciliador.shared.log import configure_logging
 from conciliador.shared.queue import Message, Queue, SqsQueue
+from conciliador.shared.storage import S3Storage
 
 # Um arquivo por vez, como na AWS (docs/06-resiliencia.md).
 BATCH_SIZE = 1
@@ -20,8 +20,6 @@ VISIBILITY_SECONDS = 30
 WAIT_SECONDS = 5
 
 logger = logging.getLogger(__name__)
-
-type Handler = Callable[[SqsBatch, object], BatchResponse]
 
 
 def poll_once(queue: Queue, function: Handler) -> None:
@@ -59,15 +57,17 @@ def main() -> None:
         aws_secret_access_key=settings.secret_access_key,
         region_name=settings.region,
     )
+    s3 = session.client("s3", endpoint_url=settings.endpoint_url)
     sqs = session.client("sqs", endpoint_url=settings.endpoint_url)
     url = create_files_queue(
-        session.client("s3", endpoint_url=settings.endpoint_url),
+        s3,
         sqs,
         bucket=settings.inbox_bucket,
         queue=settings.files_queue,
         visibility_seconds=VISIBILITY_SECONDS,
     )
     queue = SqsQueue(sqs, url, batch_size=BATCH_SIZE, wait_seconds=WAIT_SECONDS)
+    handler = create_handler(S3Storage(s3, settings.inbox_bucket), settings.database_url)
     logger.info(
         "local process ready",
         extra={"bucket": settings.inbox_bucket, "queue": settings.files_queue},
