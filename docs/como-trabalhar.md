@@ -19,7 +19,7 @@ Commits seguem Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refacto
 ## Estrutura prevista
 
 ```
-src/conciliador/
+src/razonete/
   modules/{ingestion,records,ledger,reconciliation}/
   contracts/      modelos de entrada e saída
   shared/         banco, armazenamento, fila, relógio
