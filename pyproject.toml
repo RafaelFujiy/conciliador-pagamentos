@@ -5,7 +5,10 @@ description = "Concilia vendas, repasses e depósitos com livro-razão de partid
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = [
+    "boto3>=1.45.8",
+    "pydantic>=2.14.4",
+]
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15"]
@@ -38,11 +41,12 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 "src/conciliador/shared/**" = ["TID251"]
-"tests/**" = ["S101", "S603", "TID251"]
-"tools/**" = ["S603", "T20"]
+"tests/**" = ["S101", "S603", "S607", "TID251"]
+"tools/**" = ["S603", "S607", "T20"]
 
 [tool.mypy]
 strict = true
+plugins = ["pydantic.mypy"]
 disallow_any_explicit = true
 warn_unreachable = true
 files = ["src", "tests", "tools"]
@@ -68,6 +72,7 @@ layers = [
 
 [dependency-groups]
 dev = [
+    "boto3-stubs[s3,sqs]>=1.45.8",
     "detect-secrets>=1.5.0",
     "import-linter>=2.18",
     "mypy>=2.5.0",
