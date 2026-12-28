@@ -42,9 +42,10 @@ migrations/  infra/{base,demo}/  tests/
 | Caso de uso | O próprio módulo, `contracts`, `shared` e o `__init__` de módulo permitido | Interior de outro módulo, `boto3` |
 | `repository.py` | `shared` e tipos do próprio módulo | Caso de uso, tabela de outro módulo |
 | `entrypoints` | Casos de uso públicos, `contracts`, `shared` | `repository.py`, regra de negócio |
-| `tools/generator` | Biblioteca padrão | `conciliador` |
+| `contracts` e `shared` | Bibliotecas externas | Módulos, `entrypoints` e um ao outro |
+| `tools` | Biblioteca padrão | `conciliador` |
 
-Módulos permitidos: `ingestion` usa `records` e `ledger`; `reconciliation` usa `records` e `ledger`; os outros dois não usam nenhum. O `import-linter` confere.
+Módulos permitidos: `ingestion` usa `records` e `ledger`; `reconciliation` usa `records` e `ledger`; os outros dois não usam nenhum. O `import-linter` confere os módulos, e `tests/architecture` confere o papel de cada arquivo.
 
 ## Python
 - **Tipos em tudo**, com `mypy --strict`. Sem `Any`; `type: ignore` só com o código do erro e o motivo.
@@ -96,8 +97,8 @@ Versão travada no `uv.lock`. Biblioteca nova precisa resolver algo que a padrã
 |---|---|---|
 | Formato, estilo e data sem fuso | Ruff | 1.1 |
 | Tipos | mypy | 1.1 |
-| Fronteiras | import-linter | 1.1 |
-| Segredos | Varredura no gancho e no CI | 1.1 e 1.2 |
+| Fronteiras | import-linter e `tests/architecture` | 1.1 |
+| Segredos | detect-secrets, no gancho e no CI | 1.1 e 1.2 |
 | Tudo acima e os testes, em todo PR | GitHub Actions | 1.2 |
 
-Enquanto o card não for entregue, a conferência é manual.
+`uv run python tools/check.py` roda tudo. Enquanto o card não for entregue, a conferência é manual.

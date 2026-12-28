@@ -19,7 +19,7 @@ flowchart LR
 3. **Crie a branch** e mova o card para *Em andamento*.
 4. **Planeje** em passos pequenos e confira o plano contra o "Não pode" do card.
 5. **Escreva** o teste do critério, depois o código. Um commit por passo.
-6. **Rode a verificação local** até ficar verde.
+6. **Rode a verificação local**, `uv run python tools/check.py`, até ficar verde.
 7. **Abra o PR para a `dev`**, com a prova de cada critério, e mova o card para *Em revisão*.
 8. **Revise** o próprio diff com a lista da seção 6, corrija e faça o merge. O card vai para *Concluído*.
 

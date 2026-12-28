@@ -1,0 +1,1 @@
+"""Recebe eventos e arquivos."""
