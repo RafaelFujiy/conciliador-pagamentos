@@ -47,7 +47,23 @@ uv run pre-commit install
 uv run python tools/check.py
 ```
 
-O último comando confere formato, estilo, tipos, fronteiras, testes e segredos. No Windows, clone em um caminho curto, como `C:\dev`.
+O último comando confere formato, estilo, tipos, fronteiras, testes e segredos. Os testes de integração precisam do Docker ativo e abrem os próprios contêineres. No Windows, clone em um caminho curto, como `C:\dev`.
+
+### Ambiente local
+
+Com o Docker ativo, um comando sobe o PostgreSQL, o Moto (dublê do S3 e da SQS), o bucket, as filas e o processo que lê a fila:
+
+```sh
+uv run python tools/up.py
+```
+
+Na primeira vez, ele cria o `.env` a partir do `.env.example`. Em outro terminal, envie um arquivo; a chave aparece no log do processo (no PowerShell, use `curl.exe`):
+
+```sh
+curl -T README.md http://127.0.0.1:5005/conciliador-inbox/inbox/orders/2027-01-15/v1.csv
+```
+
+`Ctrl+C` para o processo. `docker compose down --volumes` apaga os contêineres e os dados.
 
 ## Dados
 

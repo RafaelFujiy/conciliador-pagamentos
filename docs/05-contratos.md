@@ -1,6 +1,6 @@
 # 05 · Contratos
 
-Os contratos serão modelos Pydantic em um único pacote. Campo desconhecido é recusado. Valor é texto decimal com ponto e **no máximo duas casas**.
+Os contratos serão modelos Pydantic em um único pacote. Campo desconhecido é recusado, exceto no aviso do S3, cujo formato é da AWS e pode crescer. Valor é texto decimal com ponto e **no máximo duas casas**.
 
 ## Webhook
 

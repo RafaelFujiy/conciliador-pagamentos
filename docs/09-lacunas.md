@@ -18,4 +18,4 @@ O que ainda não está decidido ou provado. Lacuna aberta bloqueia o card indica
 | Dia útil | Calendário bancário nacional, versionado |
 | Taxa no estorno | O provedor não devolve |
 | `uuidv7()` | Nativo no PostgreSQL 18, testado localmente |
-| Moto | Avisa a SQS a partir do S3, segundo a documentação. A resposta parcial de lote será simulada pelo processo local |
+| Moto | Avisa a SQS a partir do S3, inclusive com a mensagem de teste. Confirmado na versão 5.2.7 por `tests/integration`. A resposta parcial de lote é feita pelo processo local |
