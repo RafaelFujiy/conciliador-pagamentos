@@ -48,7 +48,7 @@ Segunda a sexta, exceto feriados **bancários** nacionais, no fuso de São Paulo
 | Quarta-feira de Cinzas | É dia útil. A norma só permite horário reduzido nas agências |
 | Último dia útil do ano | É dia útil. A norma só suspende o atendimento presencial |
 | Data prevista em dia não útil | Passa ao próximo dia útil |
-| Soma a partir de dia não útil | Conta do dia seguinte: sábado mais 1 dia útil é segunda-feira |
+| Soma a partir de dia não útil | Conta do dia seguinte: sábado mais 1 dia útil é segunda-feira, se ela não for feriado |
 | Data fora do calendário, no início ou no meio da soma | Erro, nunca um palpite |
 
 - **Norma:** [Resolução CMN 4.880/2020](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4880), arts. 2º, 3º e 6º.

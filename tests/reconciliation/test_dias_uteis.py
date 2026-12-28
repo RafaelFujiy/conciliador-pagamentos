@@ -36,6 +36,7 @@ def test_repasse_previsto_para_sabado_passa_ao_proximo_dia_util(calendar: BankCa
         pytest.param(date(2027, 1, 12), 2, date(2027, 1, 14), id="meio da semana"),
         pytest.param(date(2027, 1, 16), 1, date(2027, 1, 18), id="sábado mais um"),
         pytest.param(date(2027, 1, 16), 2, date(2027, 1, 19), id="sábado mais dois"),
+        pytest.param(date(2027, 11, 13), 1, date(2027, 11, 16), id="sábado antes de feriado"),
         pytest.param(date(2027, 5, 26), 1, date(2027, 5, 28), id="Corpus Christi"),
         pytest.param(date(2027, 3, 25), 1, date(2027, 3, 29), id="sexta-feira da Paixão"),
         pytest.param(date(2026, 12, 30), 1, date(2026, 12, 31), id="último dia útil do ano"),
