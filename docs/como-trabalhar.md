@@ -91,6 +91,18 @@ Antes do merge, releia o diff como se fosse de outra pessoa:
 - [ ] Consulta nova tem índice e foi vista no `EXPLAIN`?
 - [ ] Sobrou código, opção ou abstração que nenhum critério pede?
 
+### O que o GitHub confere
+
+| Conferência | Quando roda | O que exige |
+|---|---|---|
+| **Verificação** | Todo PR, e de novo na `dev` e na `main` depois do merge | `uv run python tools/check.py` verde, o mesmo comando local |
+| **Entrega** | PR para a `main`, e de novo a cada edição da descrição | Todas as seções do modelo preenchidas, o número dos cards, ao menos um critério marcado com a prova e nenhum item sem marcar |
+
+- As duas são obrigatórias: vermelha ou ainda rodando, o merge fica bloqueado.
+- A Entrega confere se a descrição está completa, não se a prova é verdadeira. Isso é da revisão.
+- O nome da conferência está no ruleset do GitHub. Mudou o `name` do job, mude lá também, ou os PRs ficam esperando um nome que não existe mais.
+- Ação de terceiro é fixada pelo commit, com a versão em comentário: uma tag pode ser trocada, um commit não.
+
 ## 7. O que exige decisão registrada
 
 | Situação | O que fazer |
