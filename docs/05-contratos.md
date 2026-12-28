@@ -33,7 +33,9 @@ Erros seguem `application/problem+json`. O conteúdo é validado em `processar`:
 
 ## Arquivos
 
-CSV em UTF-8, separado por vírgula, com cabeçalho exato. Datas em `AAAA-MM-DD`. Limite de 5 MB e 20 mil linhas.
+CSV em UTF-8 sem BOM, separado por vírgula, com cabeçalho exato e sem linha em branco. Datas em `AAAA-MM-DD`. Limite de 5 MB (5 × 1024 × 1024 bytes) e 20 mil linhas, sem contar o cabeçalho.
+
+O nome é `inbox/<arquivo>/AAAA-MM-DD/vN.csv`, com `N` de 1 a 9999 e sem zero à esquerda. Fora disso, o arquivo é rejeitado com motivo, inclusive `payouts` e `bank` até o card 3.3.
 
 | Arquivo | Colunas |
 |---|---|
@@ -41,11 +43,20 @@ CSV em UTF-8, separado por vírgula, com cabeçalho exato. Datas em `AAAA-MM-DD`
 | `payouts` | `payout_ref`, `payout_date`, `payout_total`, `line_type`, `line_ref`, `gross`, `fee`, `net` |
 | `bank` | `bank_ref`, `date`, `amount`, `payout_ref` (opcional) |
 
+Em `orders`:
+- `order_ref` tem de 1 a 100 caracteres ASCII visíveis, sem espaço, e não se repete, nem em outra data;
+- `order_date` é igual à data do nome do arquivo, que traz os pedidos de um dia só;
+- `amount` é no mínimo `0.01`. Pedido sem nada a pagar nunca teria pagamento e abriria um `missing` falso; devolução é estorno.
+
 Em `payouts`:
 - `line_type` é `sale`, `refund` ou `carry_over`;
 - `line_ref` é a referência do pagamento, do estorno ou do repasse de origem;
 - `gross` é negativo em `refund` e `carry_over`, e `net` = `gross` − `fee`;
 - a soma de `net` precisa ser igual a `payout_total`. Senão, o arquivo é rejeitado.
+
+O motivo da rejeição cita a linha, contando o cabeçalho como linha 1, e o campo. É o primeiro erro encontrado, e nunca repete o conteúdo recebido.
+
+**Provisório, até o card 3.4:** versão maior que a aceita é rejeitada, porque a troca de versão ainda não existe. O rejeitado não ocupa a versão e pode ser reenviado depois. As outras situações já seguem a [tabela de versões](02-arquitetura-e-fluxos.md#arquivo).
 
 ## Comandos
 
