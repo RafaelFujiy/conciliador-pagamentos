@@ -54,9 +54,10 @@ Cada módulo expõe somente o que está no seu `__init__.py`. O `import-linter` 
 | `payout_lines` | `unique (file_id, line_number)`. A referência repetida é guardada, porque duplicidade é algo a detectar |
 | `journal_entries` | `unique (source_type, source_id, kind)`, com `kind` igual a `post` ou `reversal` |
 | `journal_lines` | Valor maior que zero, lado `debit` ou `credit`, **índice em `entry_id`** |
+| `provider_terms` | `unique (provider, valid_from)`; percentual de 0 a 100 e prazo que não é negativo |
 | `discrepancies` | `unique (stage, kind, subject_ref) where status = 'open'` |
 
-Existem hoje `import_files` e `orders`; cada card cria as suas. Em `orders`, a referência é única na tabela inteira, porque só há uma versão por data até o card 3.4.
+Existem hoje `import_files`, `orders` e `provider_terms`; cada card cria as suas. Em `orders`, a referência é única na tabela inteira, porque só há uma versão por data até o card 3.4.
 
 ## Migrações
 Para criar uma, rode `uv run alembic revision --rev-id 0002 -m "resumo"` e escreva o SQL no arquivo que aparece em `migrations/versions`. `uv run python tools/up.py` e os testes de integração aplicam as pendentes. Não há `downgrade`: voltar atrás é publicar o pacote anterior, com a tabela nova.
@@ -66,6 +67,7 @@ Até o card 2.1 criar o usuário restrito, o processo local usa o dono das tabel
 ## Tipos
 - Chave primária `uuid` v7, gerada pelo banco.
 - Dinheiro em `numeric(14,2)`. O PostgreSQL **arredonda em silêncio** a terceira casa, por isso o contrato recusa antes.
+- Percentual da taxa em `numeric`, sem casas fixas, para não perder a terceira casa.
 - Instante em `timestamptz`, em UTC. Data sem hora, como a do extrato, em `date`.
 
 ## Dicionário
