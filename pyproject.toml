@@ -1,0 +1,77 @@
+[project]
+name = "conciliador-pagamentos"
+version = "0.1.0"
+description = "Concilia vendas, repasses e depósitos com livro-razão de partidas dobradas."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "conciliador"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF",
+  "ANN",    # tipos em toda função
+  "BLE",    # except genérico
+  "DTZ",    # data sem fuso
+  "ERA",    # código comentado
+  "FBT",    # booleano que muda o comportamento
+  "PT",     # estilo do pytest
+  "S",      # segurança
+  "T20",    # print
+  "TID251", # APIs proibidas
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"datetime.datetime.now".msg = "Receba o relógio por parâmetro; ele mora em conciliador.shared."
+"os.environ".msg = "Leia a configuração em conciliador.shared."
+"os.getenv".msg = "Leia a configuração em conciliador.shared."
+
+[tool.ruff.lint.per-file-ignores]
+"src/conciliador/shared/**" = ["TID251"]
+"tests/**" = ["S101", "S603", "TID251"]
+"tools/**" = ["S603", "T20"]
+
+[tool.mypy]
+strict = true
+disallow_any_explicit = true
+warn_unreachable = true
+files = ["src", "tests", "tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.importlinter]
+root_package = "conciliador"
+
+[[tool.importlinter.contracts]]
+name = "Módulos só usam os módulos permitidos"
+type = "layers"
+layers = [
+  "conciliador.entrypoints",
+  "conciliador.modules.ingestion | conciliador.modules.reconciliation",
+  "conciliador.modules.records | conciliador.modules.ledger",
+  "conciliador.contracts | conciliador.shared",
+]
+
+[dependency-groups]
+dev = [
+    "detect-secrets>=1.5.0",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

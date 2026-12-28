@@ -2,7 +2,7 @@
 
 Compara o que a loja vendeu, o que o provedor de pagamento repassou e o que caiu no banco. Quando o dinheiro não bate, mostra **qual venda, qual diferença e por quê**.
 
-> **Status: em desenho.** Ainda não há código. Este repositório contém o desenho, as decisões e o backlog. As metas de desempenho são objetivos, não resultados.
+> **Status: na fundação.** O projeto e as conferências existem, mas nenhuma regra de negócio foi escrita. As metas de desempenho são objetivos, não resultados.
 
 ## O problema
 
@@ -36,6 +36,18 @@ flowchart LR
 ## Documentação
 
 Comece pelo [problema e escopo](docs/01-problema-e-escopo.md). O [índice](docs/README.md) lista todas as páginas, os [ADRs](docs/adr/README.md) e o [backlog](docs/10-backlog.md).
+
+## Desenvolvimento
+
+Precisa do [uv](https://docs.astral.sh/uv/getting-started/installation/), que instala o Python 3.14 e as ferramentas nas versões travadas.
+
+```sh
+uv sync
+uv run pre-commit install
+uv run python tools/check.py
+```
+
+O último comando confere formato, estilo, tipos, fronteiras, testes e segredos. No Windows, clone em um caminho curto, como `C:\dev`.
 
 ## Dados
 
