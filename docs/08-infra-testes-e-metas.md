@@ -49,7 +49,7 @@ Logs em JSON, com o mesmo `correlation_id` do webhook ao lançamento. As métric
 | Falha | Processo morto entre gravar e confirmar, banco fora, importação durante a conciliação |
 | Carga | As metas abaixo, na AWS |
 
-O gerador de dados fica em pacote separado e não importa o conciliador.
+O gerador de dados fica em pacote separado e não importa o sistema.
 
 ## Metas
 Volume de projeto: 10 mil vendas por dia. Nenhuma foi medida ainda.
