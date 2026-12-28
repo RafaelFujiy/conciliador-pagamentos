@@ -51,7 +51,7 @@ Em `payouts`:
 
 | Comando | Repetir é seguro? |
 |---|---|
-| `razonete reconcile [--as-of DATA]` | Sim. Com outra rodada em curso, avisa e termina com erro |
-| `razonete report RODADA` | Sim |
-| `razonete discrepancies list` | Leitura |
-| `razonete discrepancies resolve ID --reason TEXTO` | Sim |
+| `conciliador reconcile [--as-of DATA]` | Sim. Com outra rodada em curso, avisa e termina com erro |
+| `conciliador report RODADA` | Sim |
+| `conciliador discrepancies list` | Leitura |
+| `conciliador discrepancies resolve ID --reason TEXTO` | Sim |
