@@ -39,7 +39,7 @@ migrations/  infra/{base,demo}/  tests/
 
 | Camada | Pode importar | Não pode |
 |---|---|---|
-| `rules.py` | Biblioteca padrão | Banco, AWS, Pydantic, outro módulo |
+| `rules.py` | Biblioteca padrão e `shared.errors`, que só tem a base dos erros | O resto de `shared`, banco, AWS, Pydantic, outro módulo |
 | Caso de uso | O próprio módulo, `contracts`, `shared` e o `__init__` de módulo permitido | Interior de outro módulo, `boto3` |
 | `repository.py` | `shared` e tipos do próprio módulo | Caso de uso, tabela de outro módulo |
 | `entrypoints` | Casos de uso públicos, `contracts`, `shared` | `repository.py`, regra de negócio |

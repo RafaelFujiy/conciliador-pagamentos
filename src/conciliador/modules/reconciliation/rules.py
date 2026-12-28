@@ -4,8 +4,9 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
-from typing import ClassVar
 from zoneinfo import ZoneInfo
+
+from conciliador.shared.errors import DomainError
 
 SAO_PAULO = ZoneInfo("America/Sao_Paulo")
 SATURDAY = 5
@@ -13,18 +14,12 @@ ONE_DAY = timedelta(days=1)
 CENT = Decimal("0.01")
 
 
-class DomainError(Exception):
-    """Mora aqui porque regra pura não importa `shared`."""
-
-    code: ClassVar[str]
-
-
 class DateOutsideCalendarError(DomainError):
-    code = "date_outside_calendar"
+    pass
 
 
 class NoTermsInForceError(DomainError):
-    code = "no_terms_in_force"
+    pass
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,8 +41,9 @@ class ProviderTerms:
 def is_business_day(day: date, calendar: BankCalendar) -> bool:
     if not calendar.first_day <= day <= calendar.last_day:
         raise DateOutsideCalendarError(
+            "date_outside_calendar",
             f"{day} está fora do calendário bancário, "
-            f"que vai de {calendar.first_day} a {calendar.last_day}"
+            f"que vai de {calendar.first_day} a {calendar.last_day}",
         )
     return day.weekday() < SATURDAY and day not in calendar.holidays
 
@@ -82,7 +78,9 @@ def terms_for_sale(sold_at: datetime, terms: Iterable[ProviderTerms]) -> Provide
     sale_date = sao_paulo_date(sold_at)
     started = [item for item in terms if item.valid_from <= sale_date]
     if not started:
-        raise NoTermsInForceError(f"nenhum contrato vigente para a venda de {sale_date}")
+        raise NoTermsInForceError(
+            "no_terms_in_force", f"nenhum contrato vigente para a venda de {sale_date}"
+        )
     return max(started, key=lambda item: item.valid_from)
 
 
