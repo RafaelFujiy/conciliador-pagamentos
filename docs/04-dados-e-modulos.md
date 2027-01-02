@@ -60,7 +60,7 @@ Cada módulo expõe somente o que está no seu `__init__.py`. O `import-linter` 
 Existem hoje `import_files`, `orders` e `provider_terms`; cada card cria as suas. Em `orders`, a referência é única na tabela inteira, porque só há uma versão por data até o card 3.4.
 
 ## Migrações
-Para criar uma, rode `uv run alembic revision --rev-id 0002 -m "resumo"` e escreva o SQL no arquivo que aparece em `migrations/versions`. `uv run python tools/up.py` e os testes de integração aplicam as pendentes. Não há `downgrade`: voltar atrás é publicar o pacote anterior, com a tabela nova.
+Para criar uma, rode `uv run alembic revision --rev-id 0003 -m "resumo"`, trocando `0003` pelo próximo número livre, e escreva o SQL no arquivo que aparece em `migrations/versions`. `uv run python tools/up.py` e os testes de integração aplicam as pendentes. Não há `downgrade`: voltar atrás é publicar o pacote anterior, com a tabela nova.
 
 Até o card 2.1 criar o usuário restrito, o processo local usa o dono das tabelas.
 
