@@ -24,7 +24,7 @@ Venda e estorno parcial do mesmo pedido são linhas de tipos diferentes. Isso n�
 - **Tolerância zero.** Um centavo de diferença aparece.
 - **Taxa** calculada por venda, com o contrato vigente na data da venda em São Paulo, arredondada para centavos, meio para cima.
 - **Taxa zero** é válida: venda de 0,05 a 5% resulta em 0,00.
-- **Contrato** guarda percentual, prazo de repasse e início da vigência.
+- **Contrato** guarda percentual, prazo de repasse em dias úteis e início da vigência. Vale até a véspera do início do seguinte. Sem contrato vigente na data da venda, o cálculo é recusado.
 
 ## Repasse e depósito
 1. Com referência: soma todos os depósitos que citam o repasse e compara o total.
@@ -41,7 +41,19 @@ Venda e estorno parcial do mesmo pedido são linhas de tipos diferentes. Isso n�
 | B | venda 80,00 − taxa 4,00; `carry_over` −30,50 | 45,50 | 45,50 |
 
 ## Dias úteis
-Segunda a sexta, exceto feriados **bancários** nacionais, no fuso de São Paulo. Carnaval e Corpus Christi contam como feriado bancário. A lista é um arquivo versionado, com a fonte.
+Segunda a sexta, exceto feriados **bancários** nacionais, no fuso de São Paulo. Carnaval e Corpus Christi contam como feriado bancário.
+
+| Situação | Regra |
+|---|---|
+| Quarta-feira de Cinzas | É dia útil. A norma só permite horário reduzido nas agências |
+| Último dia útil do ano | É dia útil. A norma só suspende o atendimento presencial |
+| Data prevista em dia não útil | Passa ao próximo dia útil |
+| Soma a partir de dia não útil | Conta do dia seguinte: sábado mais 1 dia útil é segunda-feira, se ela não for feriado |
+| Data fora do calendário, no início ou no meio da soma | Erro, nunca um palpite |
+
+- **Norma:** [Resolução CMN 4.880/2020](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4880), arts. 2º, 3º e 6º.
+- **Lista:** [planilha da ANBIMA](https://www.anbima.com.br/feriados/arqs/feriados_nacionais.xls), de 2001 a 2099, guardada em `reconciliation/bank_holidays.toml` com a data da consulta. Um teste a compara com o cálculo da Páscoa.
+- **Lei nova de feriado:** baixe a lista de novo e atualize o arquivo. O calendário não se atualiza sozinho.
 
 ## Ciclo da divergência
 

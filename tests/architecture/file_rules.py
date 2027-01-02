@@ -38,7 +38,7 @@ def violations(path: PurePosixPath, source: str) -> list[str]:
         if reaches_inside(name, own_module):
             found.append(f"{path}: usa o interior de outro módulo ({name})")
         if in_module and path.name == "rules.py" and not is_pure(name, own_module):
-            found.append(f"{path}: regra pura só usa a biblioteca padrão ({name})")
+            found.append(f"{path}: regra pura só usa a biblioteca padrão e shared.errors ({name})")
         if in_module and (is_in(name, "boto3") or is_in(name, "botocore")):
             found.append(f"{path}: AWS só em shared e entrypoints ({name})")
         if in_module and path.name == "repository.py" and is_use_case(name, own_module):
@@ -59,7 +59,11 @@ def reaches_inside(name: str, own_module: str) -> bool:
 
 
 def is_pure(name: str, own_module: str) -> bool:
-    return name.split(".")[0] in sys.stdlib_module_names or is_in(name, f"{own_module}.rules")
+    return (
+        name.split(".")[0] in sys.stdlib_module_names
+        or is_in(name, f"{own_module}.rules")
+        or is_in(name, "conciliador.shared.errors")
+    )
 
 
 def is_use_case(name: str, own_module: str) -> bool:
